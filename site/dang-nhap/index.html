@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505"><title>Đăng nhập · Manga</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/dang-nhap/login.css"><script src="/dang-nhap/login.js" defer></script></head>
+<body class="login-page">
+<header class="login-header"><a class="brand" href="/">Manga</a><a class="login-link" href="/">Đọc với tư cách khách</a></header>
+<main>
+<section id="login" class="login-shell">
+<div class="login-art" role="img" aria-label="John trong sân nhà, tranh The Dead Came Ashore"></div>
+<div class="login-content">
+<h1>Đăng nhập</h1><p class="login-intro">Đăng nhập để theo dõi tập mới và truyện sắp ra mắt.</p>
+<form id="email-form"><label>Email<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="ban@example.com" required></label><button class="primary">Tiếp tục với email <span aria-hidden="true">→</span></button></form>
+<form id="code-form" hidden><p id="destination"></p><label>Mã đăng nhập<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required></label><button class="primary">Xác nhận mã <span aria-hidden="true">→</span></button><button type="button" class="login-link" id="email-again">Đổi email hoặc gửi lại mã</button></form>
+<p id="login-status" role="status"></p>
+</div>
+</section>
+<section id="account" class="account" hidden>
+<div class="account-head"><div><h1>Tủ truyện</h1><p id="account-email"></p></div><button id="sign-out" class="login-link">Đăng xuất</button></div>
+<section><h2>Tập đã đăng</h2><div id="updates"></div></section>
+<section><div class="account-head"><h2>Sắp ra mắt</h2><label class="upcoming-toggle"><input id="upcoming" type="checkbox"> Hiển thị lịch</label></div><div id="upcoming-list"></div></section>
+<p id="account-status" role="status"></p>
+<a class="login-link" href="/#kho-truyen">Mở kho truyện để theo dõi thêm →</a>
+</section>
+</main>
+</body>
+</html>

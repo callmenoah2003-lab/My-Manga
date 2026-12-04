@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Manga · The Dead Came Ashore</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="masthead" id="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#trang-chu" aria-label="Manga, trang chủ"><span class="brand-icon" data-icon="book"></span>Manga</a>
+      <a class="more" href="/dang-nhap/">Tủ truyện <span data-icon="right"></span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home" class="shell home">
+      <div class="section-heading">
+        <h1>Xem trước tập 1</h1>
+        <div class="carousel-controls" aria-label="Điều khiển hàng xem trước">
+          <button class="icon-button" id="carousel-prev" aria-label="Xem các thẻ trước" data-icon="left"></button>
+          <button class="icon-button" id="carousel-next" aria-label="Xem các thẻ tiếp theo" data-icon="right"></button>
+        </div>
+      </div>
+      <div class="preview-track" id="preview-track" aria-label="Các trang xem trước"></div>
+      <section class="feature" aria-labelledby="feature-title">
+        <div class="feature-content">
+          <span class="feature-series">The Dead Came Ashore</span>
+          <h2 id="feature-title">Tập 1 · Linh cảm</h2>
+          <a class="primary" href="#doc/1">Đọc tập <span data-icon="right"></span></a>
+        </div>
+      </section>
+      <section class="publishing" aria-labelledby="publishing-title">
+        <div class="section-heading">
+          <h2 id="publishing-title">Truyện đang đăng</h2>
+          <a class="more" href="#kho-truyen">Kho truyện <span data-icon="right"></span></a>
+        </div>
+        <div data-catalog></div>
+      </section>
+    </section>
+
+    <section id="library" class="shell subpage" hidden>
+      <div class="section-heading"><h1>Kho truyện</h1><a class="more" href="/admin/">Quản trị</a></div>
+      <div data-catalog></div>
+    </section>
+
+    <section id="detail" class="shell subpage" hidden>
+      <a class="back-link" href="#kho-truyen"><span data-icon="left"></span> Kho truyện</a>
+      <div class="detail-grid">
+        <img class="detail-cover" id="story-cover" src="assets/preview/01.webp" width="420" height="560" alt="Bìa The Dead Came Ashore">
+        <div>
+          <h1 id="story-title">The Dead Came Ashore</h1>
+          <p class="summary" id="story-summary">Một buổi sáng trên đảo, John nhận tin chú Ben qua đời. Khi những bản tin bất thường xuất hiện, anh phải tìm cách bảo vệ gia đình và đến Bến Gió đón Jessica.</p>
+          <div class="story-actions"><a class="primary" id="detail-resume" href="#doc/1">Đọc tập 1 <span data-icon="right"></span></a><button class="follow" id="follow-story" type="button" aria-pressed="false">Theo dõi truyện</button></div><p id="follow-status" role="status"></p>
+        </div>
+      </div>
+      <section class="episodes">
+        <h2>Danh sách tập</h2>
+        <div id="episode-list"></div>
+      </section>
+      <section class="episodes" aria-labelledby="comment-title">
+        <h2 id="comment-title">Bình luận</h2>
+        <div id="public-comments"></div>
+        <form class="comment-form" id="comment-form">
+          <label>Tên hiển thị<input name="author" maxlength="60" autocomplete="nickname" required></label>
+          <label>Nội dung<textarea name="body" maxlength="1000" rows="3" required></textarea></label>
+          <button class="primary">Gửi bình luận</button>
+          <p id="comment-message" role="status"></p>
+        </form>
+      </section>
+    </section>
+
+    <section id="reader" class="reader" aria-label="Trình đọc manga" hidden>
+      <header class="reader-header">
+        <a href="#kho-truyen" class="icon-button" aria-label="Quay lại kho truyện" data-icon="left"></a>
+        <div class="reader-title"><strong id="reader-chapter">Linh cảm</strong><span id="reader-story">The Dead Came Ashore · Tập 1</span></div>
+        <button class="icon-button" id="open-contents" aria-label="Mở mục lục" aria-haspopup="dialog" data-icon="list"></button>
+      </header>
+      <div class="reader-track" id="reader-track" aria-label="Các trang manga"></div>
+      <footer class="reader-footer">
+        <button id="prev-page" class="icon-button" aria-label="Trang trước" data-icon="left"></button>
+        <div class="reader-progress">
+          <output id="page-count" for="page-slider" aria-live="polite">1 / 45</output>
+          <input id="page-slider" type="range" min="1" max="45" value="1" aria-label="Chọn trang">
+        </div>
+        <button id="next-page" class="icon-button" aria-label="Trang sau" data-icon="right"></button>
+      </footer>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Điều hướng chính">
+    <div class="shell bottom-inner">
+      <a data-tab="home" href="#trang-chu"><span data-icon="home"></span>Trang chủ</a>
+      <a data-tab="library" href="#kho-truyen"><span data-icon="library"></span>Kho truyện</a>
+      <a data-tab="reader" href="#doc"><span data-icon="book"></span>Đọc truyện</a>
+    </div>
+  </nav>
+
+  <dialog id="contents" class="contents" aria-labelledby="contents-title">
+    <div class="contents-header"><h2 id="contents-title">Mục lục</h2><button class="icon-button" id="close-contents" aria-label="Đóng mục lục" data-icon="close"></button></div>
+    <section class="contents-body" aria-label="Danh sách tập">
+      <button class="chapter-choice" id="choose-chapter"><span><strong id="drawer-chapter">Tập 1 · Linh cảm</strong><small id="drawer-pages">45 trang</small></span><span data-icon="right"></span></button><div id="drawer-episodes"></div>
+      <h3>Chọn trang</h3>
+      <div class="page-grid" id="page-grid"></div>
+    </section>
+  </dialog>
+</body>
+</html>

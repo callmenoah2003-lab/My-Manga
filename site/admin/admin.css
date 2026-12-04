@@ -1,0 +1,26 @@
+.admin-main { max-width: 960px; padding-block: 28px 64px; }
+.admin-title, .moderation-heading { display:flex; justify-content:space-between; gap: 16px; align-items:center; margin-bottom: 20px; }
+.admin-tabs { display:flex; gap:16px; margin-bottom:20px; border-bottom:1px solid var(--line); }
+.admin-tabs button { min-height:44px; border:0; border-bottom:2px solid transparent; background:white; padding:0 8px; }
+.admin-tabs button[aria-current] { border-color:var(--blue); color:var(--blue-ink); font-weight:650; }
+.admin-columns { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+.admin-panel { display:grid; gap:16px; border:1px solid var(--line); border-radius:12px; padding:20px; min-width:0; }
+.admin-panel h2 { font-size:22px; }
+.admin-panel label { display:grid; gap:4px; font-weight:550; font-size:14px; }
+.admin-panel input,.admin-panel textarea,.admin-panel select,.comment-form input,.comment-form textarea { border:1px solid #c6ccd7; background:#fff; color:var(--text); border-radius:8px; min-height:44px; padding:8px 10px; width:100%; min-width:0; font:inherit; }
+#new-story,.upload-form { display:grid; gap:12px; }
+.fields-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.admin-panel button,.secondary,.comment-form button { justify-self:start; min-height:44px; border-radius:8px; padding:8px 14px; border:1px solid transparent; cursor:pointer; }
+.secondary { color:var(--blue-ink); border:1px solid var(--line) !important; background:var(--paper); font-weight:600; }
+.login-panel { max-width:420px; }
+.draft-panel { margin-top:16px; }
+#admin-message { border-left:3px solid var(--blue); background:var(--wash); padding:10px 14px; margin-bottom:16px; }
+#admin-message.error { border-color:#a52323; color:#7d2020; background:#fff0f0; }
+.chapter-item,.queue-item { padding-block:12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.chapter-item:first-child,.queue-item:first-child { padding-top:0; }
+.chapter-item:last-child,.queue-item:last-child { border:0; }
+.chapter-item small,.queue-item small,.upload-form p,#draft-count { display:block; color:var(--muted); }
+.chapter-item button,.queue-actions { margin-top:8px; }
+.queue-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.queue-item p,.published-comment p { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:6px; }
+@media (max-width:650px) { .admin-columns { grid-template-columns:1fr; } .admin-panel { padding:16px; } }

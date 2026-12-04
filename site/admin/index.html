@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quản trị · Manga</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script defer src="/admin/admin.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="shell header-inner"><a class="brand" href="/">Manga</a><a class="back-link" href="/">Về trang đọc</a></div></header>
+<main class="shell admin-main">
+  <div class="admin-title"><h1>Quản trị</h1><button id="logout" class="secondary" hidden>Đăng xuất</button></div>
+  <p id="admin-message" role="status" hidden></p>
+  <form id="login" class="admin-panel login-panel" hidden>
+    <h2>Đăng nhập quản trị</h2>
+    <label>Mật khẩu<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="primary">Đăng nhập</button>
+  </form>
+  <div id="dashboard" hidden>
+    <nav class="admin-tabs" aria-label="Quản trị">
+      <button type="button" data-view="publishing" aria-current="page">Đăng truyện</button>
+      <button type="button" data-view="moderation">Duyệt bình luận</button>
+    </nav>
+    <section id="publishing">
+      <div class="admin-columns">
+        <form id="create-chapter" class="admin-panel">
+          <h2>Tạo tập</h2>
+          <label>Truyện<select id="story-select" name="story"><option value="">Truyện mới</option></select></label>
+          <div id="new-story">
+            <label>Tên truyện<input name="storyTitle" maxlength="120"></label>
+            <label>Giới thiệu<textarea name="summary" maxlength="700" rows="3"></textarea></label>
+          </div>
+          <div class="fields-row">
+            <label>Số tập<input type="number" name="number" min="1" max="9999" required></label>
+            <label>Số trang<input type="number" name="pages" min="1" max="250" required></label>
+          </div>
+          <label>Tên tập<input name="title" maxlength="120" required></label>
+          <button class="primary">Tạo bản nháp</button>
+        </form>
+        <section class="admin-panel"><h2>Các tập</h2><div id="chapter-list"></div></section>
+      </div>
+      <form class="admin-panel draft-panel" id="release-form">
+        <h2>Lịch ra mắt</h2>
+        <label>Truyện<select id="release-story" name="story" required></select></label>
+        <label>Ngày và giờ ra mắt<input type="datetime-local" name="release"></label>
+        <div class="queue-actions"><button class="primary" value="save">Lưu lịch</button><button class="secondary" value="remove">Gỡ lịch</button></div>
+      </form>
+      <section id="draft-panel" class="admin-panel draft-panel" hidden>
+        <h2 id="draft-heading">Bản nháp</h2>
+        <p id="draft-count"></p>
+        <form id="upload" class="upload-form">
+          <label>Tải ảnh từ trang<input type="number" id="start-page" name="start" min="1" value="1" required></label>
+          <label>Ảnh trang (JPG, PNG, WebP · tối đa 8 MB/ảnh)<input type="file" name="files" accept="image/png,image/jpeg,image/webp" multiple required></label>
+          <p>Ảnh được xếp theo tên tệp, ví dụ 01.jpg, 02.jpg, 03.jpg. Trang 1 dùng làm ảnh bìa.</p>
+          <button class="secondary">Tải ảnh lên</button>
+        </form>
+        <button id="publish" class="primary">Đăng tập</button>
+      </section>
+    </section>
+    <section id="moderation" class="admin-panel" hidden>
+      <div class="moderation-heading"><h2>Bình luận</h2><label>Trạng thái<select id="comment-filter"><option value="pending">Chờ duyệt</option><option value="approved">Đã duyệt</option><option value="rejected">Đã từ chối</option></select></label></div>
+      <div id="queue"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

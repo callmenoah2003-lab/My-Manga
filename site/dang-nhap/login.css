@@ -1,0 +1,29 @@
+.login-page { background:#050505; color:#fff; min-height:100dvh; color-scheme:dark; }
+.login-header { width:min(100% - 40px,1000px); margin:auto; display:flex; align-items:center; justify-content:space-between; min-height:64px; gap:16px; padding-top:env(safe-area-inset-top,0px); }
+.login-link { color:#c8d9ff; display:inline-flex; align-items:center; justify-content:center; text-align:left; min-height:44px; padding:4px 0; background:none; border:0; cursor:pointer; font-size:13px; font-weight:650; }
+.login-shell { width:min(100%,1000px); margin:auto; }
+.login-art { height:clamp(300px,100vw,410px); background:linear-gradient(0deg,#050505,transparent 36%), url('/assets/linh-cam.webp') center 47% / cover no-repeat; }
+.login-content { position:relative; margin-top:-48px; padding:0 24px calc(28px + env(safe-area-inset-bottom,0px)); }
+.login-page h1 { font-size:clamp(34px,5vw,48px); }
+.login-intro,#login-status,#destination,#account-email,#account-status,.account section > div > p { color:#bac2d1; }
+.login-intro { margin-top:10px; max-width:34ch; }
+.login-content form { display:grid; gap:12px; margin-top:24px; }
+.login-content label { display:grid; gap:7px; font-size:14px; font-weight:650; }
+.login-content input { width:100%; min-height:48px; border:1px solid #545e70; border-radius:8px; background:#181c25; color:#fff; padding:9px 12px; font:inherit; font-size:16px; }
+.login-content input::placeholder { color:#a4abba; }
+.login-content .primary { justify-content:space-between; min-height:48px; border:0; text-align:left; }
+#login-status,#account-status { margin-top:12px; font-size:14px; }
+.account { width:min(100% - 40px,640px); margin:24px auto 56px; display:grid; gap:26px; }
+.account-head { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.account h2 { margin-bottom:10px; }
+.account-entry { display:grid; gap:4px; align-content:center; border-bottom:1px solid #343b4a; padding:8px 0; min-height:49px; }
+.account-entry small { color:#bac2d1; }
+.upcoming-toggle { display:inline-flex; align-items:center; min-height:44px; gap:6px; font-size:14px; }
+.upcoming-toggle input { accent-color:#548cff; }
+.login-page :focus-visible { outline-color:#82a9ff; }
+.story-actions { display:flex; gap:8px; flex-wrap:wrap; }
+@media(min-width:760px) {
+  .login-shell { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; min-height:calc(100dvh - 64px); }
+  .login-art { height: min(75dvh,730px); background-position:center,center 44%; }
+  .login-content { margin:0; padding-inline:36px; }
+}

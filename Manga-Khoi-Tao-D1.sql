@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS stories (id TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS chapters (id TEXT PRIMARY KEY, story TEXT NOT NULL REFERENCES stories(id), number INTEGER NOT NULL, title TEXT NOT NULL, pages INTEGER NOT NULL, published INTEGER NOT NULL DEFAULT 0, UNIQUE(story,number));
+CREATE TABLE IF NOT EXISTS images (chapter TEXT NOT NULL REFERENCES chapters(id), page INTEGER NOT NULL, path TEXT NOT NULL, PRIMARY KEY(chapter,page));
+CREATE TABLE IF NOT EXISTS comments (id TEXT PRIMARY KEY, story TEXT NOT NULL REFERENCES stories(id), author TEXT NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS limits (id TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS comments_by_story ON comments(story,status,created);
+INSERT OR IGNORE INTO stories VALUES ('dead-came-ashore','The Dead Came Ashore','Một buổi sáng trên đảo, John nhận tin chú Ben qua đời. Khi những bản tin bất thường xuất hiện, anh phải tìm cách bảo vệ gia đình và đến Bến Gió đón Jessica.');
+INSERT OR IGNORE INTO chapters VALUES ('tap-1','dead-came-ashore',1,'Linh cảm',45,1);
+CREATE TABLE IF NOT EXISTS readers (email TEXT PRIMARY KEY, upcoming INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS reader_codes (email TEXT PRIMARY KEY, digest TEXT NOT NULL, expires INTEGER NOT NULL, attempts INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS reader_sessions (token TEXT PRIMARY KEY, email TEXT NOT NULL REFERENCES readers(email), expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS reader_follows (email TEXT NOT NULL REFERENCES readers(email), story TEXT NOT NULL REFERENCES stories(id), PRIMARY KEY(email,story));
+CREATE TABLE IF NOT EXISTS upcoming_releases (story TEXT PRIMARY KEY REFERENCES stories(id), release INTEGER NOT NULL);
